@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KhetSetu — छोटे किसान, बड़ा बाज़ार | B2B Crop Pooling Platform</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png" />
+  <meta name="description" content="KhetSetu connects small Indian farmers directly with corporate bulk buyers through private virtual crop pooling and local area agents." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+
+  <!-- ==================== Top Navigation Bar ==================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand">
+        <div class="brand-mark brand-logo-wrap">
+          <img src="/assets/khetsetu-emblem.png" alt="KhetSetu Logo" class="brand-logo-img" />
+        </div>
+        <div class="brand-text">
+          KhetSetu
+          <span data-i18n="brand_sub">सीधा खेत से बाज़ार</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link active" data-i18n="nav_home">होम</a></li>
+        <li><a href="#my-dashboard" class="nav-link non-agent-dash-link" data-i18n="nav_dashboard">मेरा डैशबोर्ड</a></li>
+        <li><a href="#agent-dashboard" class="nav-link agent-only-link" style="display: none;" data-i18n="nav_agent_dash">एजेंट डैशबोर्ड</a></li>
+        <li><a href="#farmer-portal" class="nav-link farmer-entry-link" data-i18n="nav_farmer">फसल दर्ज करें</a></li>
+        <li><a href="#live-pools" class="nav-link" data-i18n="nav_pools">लाइव पूल</a></li>
+        <li><a href="#buyer-dashboard" class="nav-link buyer-entry-link" data-i18n="nav_buyer">कंपनी खरीदार</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <div id="authNavArea" class="auth-nav-area">
+          <button id="openAuthBtn" class="control-pill auth-pill-btn" type="button">
+            <span>🔐</span>
+            <span data-i18n="btn_login_register">लॉगिन / रजिस्टर</span>
+          </button>
+        </div>
+        <button id="langToggleBtn" class="control-pill" type="button" aria-label="Switch Language">
+          <span id="langBadgeIcon">🌐</span>
+          <span id="langToggleLabel">हिंदी / EN</span>
+        </button>
+        <button id="themeToggleBtn" class="control-pill theme-toggle" type="button" aria-label="Toggle Dark or Light Mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button id="hamburgerBtn" class="hamburger-btn" type="button" aria-label="Open Menu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile Navigation">
+      <a href="#home" data-i18n="nav_home">होम</a>
+      <a href="#my-dashboard" class="non-agent-dash-link" data-i18n="nav_dashboard">मेरा डैशबोर्ड</a>
+      <a href="#agent-dashboard" class="agent-only-link" style="display: none;" data-i18n="nav_agent_dash">एजेंट डैशबोर्ड</a>
+      <a href="#farmer-portal" class="farmer-entry-link" data-i18n="nav_farmer">फसल दर्ज करें</a>
+      <a href="#live-pools" class="nav-link" data-i18n="nav_pools">लाइव पूल</a>
+      <a href="#buyer-dashboard" class="buyer-entry-link" data-i18n="nav_buyer">कंपनी खरीदार</a>
+      <button type="button" id="mobileAuthBtn" class="btn btn-primary" style="margin-top: 6px;" data-i18n="btn_login_register">लॉगिन / रजिस्टर</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ==================== 1. Hero Section ==================== -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-pill" data-i18n="hero_pill">🌾 100% बिचौलिया-मुक्त किसान मंच</div>
+            <h1 class="hero-title">
+              <span data-i18n="hero_title_1">छोटे किसान, बड़ा बाज़ार —</span><br />
+              <span class="highlight" data-i18n="hero_title_2">बिना बिचौलिये सीधा मुनाफ़ा</span>
+            </h1>
+            <p class="hero-desc" data-i18n="hero_desc">
+              अपनी थोड़ी या ज़्यादा उपज (300–500 kg) को गाँव के दूसरे किसानों के साथ गोपनीय वर्चुअल पूल में जोड़ें, मुफ़्त क्षेत्र एजेंट से जांच कराएं और बड़ी कंपनियों को सीधे थोक भाव पर बेचें।
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#farmer-portal" id="heroFarmerCta" class="btn btn-primary farmer-entry-link">
+                <span>🌱</span>
+                <span data-i18n="cta_farmer">फसल दर्ज करें</span>
+                <span class="btn-arrow">→</span>
+              </a>
+              <button type="button" id="heroWhatsappBtn" class="btn btn-whatsapp farmer-entry-link">
+                <span>💬</span>
+                <span data-i18n="cta_whatsapp">WhatsApp बॉट से जुड़ें</span>
+                <span class="btn-arrow">→</span>
+              </button>
+              <a href="#buyer-dashboard" id="heroBuyerCta" class="btn btn-gold buyer-entry-link">
+                <span>🏢</span>
+                <span data-i18n="cta_buyer">कंपनी खरीदार (थोक ऑर्डर)</span>
+                <span class="btn-arrow">→</span>
+              </a>
+            </div>
+
+            <div class="hero-trust-row">
+              <div class="trust-item" data-i18n="trust_privacy">🔒 नाम व फोन नंबर पूरी तरह गुप्त</div>
+              <div class="trust-item" data-i18n="trust_agent">🧑‍🌾 24 घंटे में क्षेत्र एजेंट मदद</div>
+              <div class="trust-item" data-i18n="trust_payment">💰 सीधा बैंक खाते में भुगतान</div>
+            </div>
+          </div>
+
+          <div class="hero-visual-card">
+            <div class="hero-brand-stamp" title="KhetSetu — Bridging Farms & Bulk Buyers">
+              <img src="/assets/khetsetu-logo-full.png" alt="KhetSetu Official Logo" />
+            </div>
+            <div class="hero-image-wrap">
+              <img src="/assets/hero-farm.jpg" alt="KhetSetu Indian Farmer & Lush Harvest Fields" />
+            </div>
+            <div class="hero-floating-stat">
+              <div class="mini-stat">
+                <strong id="heroPooledKg">24,800 kg</strong>
+                <span data-i18n="hero_stat_1_lbl">पूल हुई उपज</span>
+              </div>
+              <div class="mini-stat">
+                <strong>0%</strong>
+                <span data-i18n="hero_stat_2_lbl">बिचौलिया कमीशन</span>
+              </div>
+              <div class="mini-stat">
+                <strong>100%</strong>
+                <span data-i18n="hero_stat_3_lbl">किसान डेटा सुरक्षा</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Counters with Shimmer & Tooltip Hover -->
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-value" id="kpiTotalKg">24,800+</div>
+            <div class="kpi-label" data-i18n="kpi_1_lbl">कुल पूल की गई फसल (kg)</div>
+            <div class="kpi-tooltip" data-i18n="kpi_1_tip">गाँव के छोटे किसानों की सामूहिक उपज</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value" id="kpiActivePools">7</div>
+            <div class="kpi-label" data-i18n="kpi_2_lbl">सक्रिय गाँव क्लस्टर पूल</div>
+            <div class="kpi-tooltip" data-i18n="kpi_2_tip">सीधे कॉर्पोरेट ऑर्डर के लिए तैयार लॉट</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value" id="kpiFarmersCount">65+</div>
+            <div class="kpi-label" data-i18n="kpi_3_lbl">जुड़े हुए किसान साथी</div>
+            <div class="kpi-tooltip" data-i18n="kpi_3_tip">सभी किसानों की पहचान पूरी तरह गोपनीय</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value" id="kpiOrdersCount">2</div>
+            <div class="kpi-label" data-i18n="kpi_4_lbl">कंपनी थोक ऑर्डर</div>
+            <div class="kpi-tooltip" data-i18n="kpi_4_tip">सीधे खेत से फैक्ट्री/रिटेल डिलीवरी</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Personal Farmer & Buyer Dashboard Section ==================== -->
+    <section id="my-dashboard" class="section section-alt">
+      <div class="container">
+        <div id="personalDashboardRoot"></div>
+      </div>
+    </section>
+
+    <!-- ==================== Dedicated KhetSetu Area Agent Dashboard (Agent Login Only) ==================== -->
+    <section id="agent-dashboard" class="section section-alt" style="display: none;">
+      <div class="container">
+        <div id="agentDashboardRoot"></div>
+      </div>
+    </section>
+
+    <!-- ==================== How KhetSetu Works (4 Steps) ==================== -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge" data-i18n="how_badge">आसान 4 चरण</div>
+          <h2 class="section-title" data-i18n="how_title">खेतसेतु (KhetSetu) कैसे काम करता है?</h2>
+          <p class="section-subtitle" data-i18n="how_sub">
+            बस फोन या WhatsApp से फसल की जानकारी दें — बाकी पूलिंग, जांच और बिक्री हम संभालते हैं।
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="interactive-card step-card">
+            <div class="step-number">1</div>
+            <div class="step-icon">📱</div>
+            <h3 data-i18n="step1_title">1. फसल दर्ज करें</h3>
+            <p data-i18n="step1_desc">आसान हिंदी फॉर्म भरें या WhatsApp पर बस लिखें '500 kg aloo' — कोई झंझट नहीं।</p>
+          </article>
+          <article class="interactive-card step-card">
+            <div class="step-number">2</div>
+            <div class="step-icon">🧺</div>
+            <h3 data-i18n="step2_title">2. प्राइवेट वर्चुअल पूल</h3>
+            <p data-i18n="step2_desc">आपके गाँव की फसलें मिलकर 5,000 kg का बड़ा लॉट बनती हैं, पर आपकी जानकारी गुप्त रहती है।</p>
+          </article>
+          <article class="interactive-card step-card">
+            <div class="step-number">3</div>
+            <div class="step-icon">🧑‍🌾</div>
+            <h3 data-i18n="step3_title">3. क्षेत्र एजेंट जांच</h3>
+            <p data-i18n="step3_desc">आपके गाँव का KhetSetu एजेंट खुद आकर गुणवत्ता जांच और बोरी-गाड़ी की व्यवस्था करता है।</p>
+          </article>
+          <article class="interactive-card step-card">
+            <div class="step-number">4</div>
+            <div class="step-icon">🚛</div>
+            <h3 data-i18n="step4_title">4. सीधा कंपनी को बिक्री</h3>
+            <p data-i18n="step4_desc">बड़ी कंपनियाँ पूरा लॉट थोक में खरीदती हैं और किसान को मंडी से बेहतर सीधा दाम मिलता है।</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== Crop Category Gallery ==================== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge" data-i18n="crops_badge">प्रमुख फसलें व आज के भाव</div>
+          <h2 class="section-title" data-i18n="crops_title">सीधे कॉर्पोरेट भाव देखें और फसल चुनें</h2>
+          <p class="section-subtitle" data-i18n="crops_sub">किसी भी फसल कार्ड पर क्लिक करके तुरंत अपनी उपज दर्ज करें।</p>
+        </div>
+        <div id="cropGalleryGrid" class="crop-gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. Multi-Channel Farmer Portal ==================== -->
+    <section id="farmer-portal" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge" data-i18n="farmer_badge">किसान पोर्टल (वेब + WhatsApp)</div>
+          <h2 class="section-title" data-i18n="farmer_title">अपनी फसल आसानी से दर्ज करें</h2>
+          <p class="section-subtitle" data-i18n="farmer_sub">
+            बड़े अक्षर, सरल जानकारी — 1 मिनट में आपकी उपज पास के गाँव पूल से जुड़ जाएगी।
+          </p>
+        </div>
+
+        <div class="portal-grid">
+          <!-- Web Form -->
+          <div class="interactive-card form-card">
+            <div class="privacy-banner">
+              <div class="shield-icon">🛡️</div>
+              <div>
+                <strong data-i18n="privacy_title">100% गोपनीयता गारंटी (Privacy Shield)</strong>
+                <p data-i18n="privacy_desc">
+                  आपका नाम, मोबाइल नंबर और कमाई किसी भी कंपनी खरीदार या बाहरी व्यक्ति को नहीं दिखाई जाती। पब्लिक पूल में केवल गाँव का कुल वजन दिखता है।
+                </p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label data-i18n="lbl_quick_crop">झटपट फसल चुनें:</label>
+              <div id="quickCropChips" class="quick-crop-chips"></div>
+            </div>
+
+            <form id="farmerCropForm">
+              <div id="farmerAutofillBadge" class="autofill-badge" style="display: none;" data-i18n="autofill_badge">
+                ✓ आपकी सेव प्रोफ़ाइल व लोकेशन से जानकारी अपने आप भर दी गई है
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="farmerName" data-i18n="lbl_farmer_name">किसान का नाम *</label>
+                  <input id="farmerName" name="farmer_name" class="form-control" type="text" required data-i18n-placeholder="ph_farmer_name" placeholder="जैसे: रमेश कुमार यादव" />
+                </div>
+                <div class="form-group">
+                  <label for="farmerPhone" data-i18n="lbl_phone">मोबाइल नंबर *</label>
+                  <input id="farmerPhone" name="phone" class="form-control" type="tel" required data-i18n-placeholder="ph_phone" placeholder="10 अंकों का नंबर (जैसे: 9839044120)" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group autocomplete-wrap">
+                  <label for="farmerVillage" data-i18n="lbl_village">गाँव / कस्बा *</label>
+                  <input id="farmerVillage" name="village" class="form-control" type="text" required autocomplete="off" data-i18n-placeholder="ph_village" placeholder="जैसे: रामपुर, सीहोर, निफाड़, करनाल" />
+                  <div id="farmerVillageDropdown" class="autocomplete-dropdown"></div>
+                </div>
+                <div class="form-group">
+                  <label for="farmerDistrict" data-i18n="lbl_district">ज़िला</label>
+                  <input id="farmerDistrict" name="district" class="form-control" type="text" data-i18n-placeholder="ph_district" placeholder="जैसे: बाराबंकी / सीहोर / नासिक" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="cropSelect" data-i18n="lbl_crop">फसल चुनें *</label>
+                  <select id="cropSelect" name="crop_type" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="cropQty" data-i18n="lbl_qty">मात्रा (वजन) *</label>
+                  <div class="qty-input-wrap">
+                    <input id="cropQty" name="quantity" class="form-control" type="number" min="200" max="100000" required data-i18n-placeholder="ph_qty" placeholder="कम से कम 200 (kg) / 2 (क्विंटल)" />
+                    <select id="qtyUnit" class="form-control" aria-label="Quantity Unit">
+                      <option value="kg" data-i18n="unit_kg">किलो (kg)</option>
+                      <option value="quintal" data-i18n="unit_quintal">क्विंटल (100 kg)</option>
+                    </select>
+                  </div>
+                  <small style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;" data-i18n="qty_min_hint">
+                    न्यूनतम वजन: कम से कम 200 किलो (kg) या 2 क्विंटल आवश्यक है
+                  </small>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="readyDate" data-i18n="lbl_ready_date">फसल तैयार होने की संभावित तारीख</label>
+                <input id="readyDate" name="expected_ready_date" class="form-control" type="date" />
+              </div>
+
+              <!-- Live Expected Mulya & Mandi Profit Calculator -->
+              <div id="expectedMulyaBox" class="expected-mulya-box" aria-live="polite"></div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <span>✅</span>
+                <span data-i18n="btn_submit_crop">फसल पूल में जोड़ें व एजेंट पाएं</span>
+                <span class="btn-arrow">→</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- WhatsApp Business Bot Companion Panel -->
+          <div class="interactive-card wa-promo-card">
+            <h3 data-i18n="wa_card_title" style="font-size: 1.3rem; margin-bottom: 10px;">
+              फॉर्म नहीं भरना? WhatsApp पर बोलें या लिखें!
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem;" data-i18n="wa_card_desc">
+              कम पढ़े-लिखे किसान भाई भी सीधे WhatsApp चैट से अपनी फसल जोड़ सकते हैं। बस फसल और वजन लिखें:
+            </p>
+
+            <div class="wa-preview-bubble">
+              <div class="wa-msg user" data-i18n="wa_sample_user">500 kg aloo, Rampur, Ramesh</div>
+              <div class="wa-msg bot" data-i18n="wa_sample_bot">
+                ✅ 500 kg आलू रामपुर पूल में जुड़ गया! एजेंट राजेश जी (9839044120) जल्द संपर्क करेंगे।
+              </div>
+            </div>
+
+            <button type="button" id="openWaModalCardBtn" class="btn btn-whatsapp" style="width: 100%;">
+              <span>💬</span>
+              <span data-i18n="btn_open_wa_bot">WhatsApp बॉट डेमो चलाएं</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Automatic Local Area Agent Assignment Card (Appears on Submit / WhatsApp Register) -->
+        <div id="agentResultWrapper" class="agent-result-wrapper">
+          <div id="assignedAgentCard" class="interactive-card agent-assigned-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. Private Virtual Pooling Engine & Live Tracker ==================== -->
+    <section id="live-pools" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge" data-i18n="pools_badge">लाइव वर्चुअल पूलिंग इंजन</div>
+          <h2 class="section-title" data-i18n="pools_title">गाँव स्तर के सक्रिय फसल पूल</h2>
+          <p class="section-subtitle" data-i18n="pools_sub">
+            देखें कैसे छोटे किसानों की उपज मिलकर बड़े कॉर्पोरेट लॉट बन रही है — सभी किसान नाम पूरी तरह गुप्त हैं।
+          </p>
+        </div>
+
+        <div id="localPoolScopeBar" class="local-scope-bar" style="display: none;"></div>
+        <div id="poolFilterBar" class="filter-bar"></div>
+        <div id="poolsGrid" class="pools-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== Local Area Agents Directory ==================== -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge" data-i18n="agents_badge">स्थानीय भरोसा और सहायता</div>
+          <h2 class="section-title" data-i18n="agents_title">हमारे KhetSetu क्षेत्र एजेंट</h2>
+          <p class="section-subtitle" data-i18n="agents_sub">
+            हर गाँव क्लस्टर में प्रशिक्षित स्थानीय एजेंट — जो गुणवत्ता जांच, बोरी पैकिंग और ट्रांसपोर्ट संभालते हैं।
+          </p>
+        </div>
+        <div id="localAgentScopeBar" class="local-scope-bar" style="display: none;"></div>
+        <div id="agentsDirectoryGrid" class="agents-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. Corporate Buyer Dashboard (Visible ONLY when logged in as Buyer) ==================== -->
+    <section id="buyer-dashboard" class="section" style="display: none;">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge" data-i18n="buyer_badge">कॉर्पोरेट B2B खरीदार डैशबोर्ड</div>
+          <h2 class="section-title" data-i18n="buyer_title">तैयार थोक फसल लॉट सीधे खरीदें</h2>
+          <p class="section-subtitle" data-i18n="buyer_sub">
+            बड़ी कंपनियाँ, फूड प्रोसेसर और रिटेल चेन सीधे सत्यापित गाँव पूल बुक कर सकती हैं। (किसान की निजी जानकारी पूर्णतः सुरक्षित)
+          </p>
+        </div>
+
+        <div class="buyer-controls">
+          <input id="buyerSearchInput" class="form-control" type="search" data-i18n-placeholder="buyer_search_ph" placeholder="फसल, गाँव या लॉट कोड खोजें..." />
+          <select id="buyerCropFilter" class="form-control" aria-label="Filter by Crop"></select>
+          <select id="buyerRegionFilter" class="form-control" aria-label="Filter by Region">
+            <option value="all" data-i18n="buyer_all_regions">सभी राज्य / क्षेत्र</option>
+            <option value="Uttar Pradesh">Uttar Pradesh</option>
+            <option value="Madhya Pradesh">Madhya Pradesh</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Haryana">Haryana</option>
+            <option value="Rajasthan">Rajasthan</option>
+            <option value="Gujarat">Gujarat</option>
+          </select>
+          <select id="buyerQualityFilter" class="form-control" aria-label="Filter by Quality">
+            <option value="all" data-i18n="buyer_all_quality">सभी गुणवत्ता स्तर</option>
+            <option value="verified_grade_a" data-i18n="qual_grade_a">Grade-A सत्यापित</option>
+            <option value="verified_organic" data-i18n="qual_organic">ऑर्गेनिक सत्यापित</option>
+            <option value="pending_check" data-i18n="qual_pending">जांच प्रक्रिया में</option>
+          </select>
+        </div>
+
+        <div id="buyerLotsGrid" class="buyer-lots-grid"></div>
+
+        <div class="orders-history">
+          <h3 style="margin-bottom: 14px;" data-i18n="orders_title">हाल के कॉर्पोरेट थोक ऑर्डर</h3>
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_order_id">ऑर्डर कोड</th>
+                <th data-i18n="th_company">कंपनी का नाम</th>
+                <th data-i18n="th_crop_lot">फसल व लॉट</th>
+                <th data-i18n="th_qty">मात्रा</th>
+                <th data-i18n="th_total">कुल राशि</th>
+                <th data-i18n="th_city">डिलीवरी शहर</th>
+                <th data-i18n="th_status">स्थिति</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== Footer ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo-card">
+            <img src="/assets/khetsetu-logo-full.png" alt="KhetSetu — Bridging Farms & Bulk Buyers" />
+          </div>
+          <p style="font-size: 0.92rem; line-height: 1.65;" data-i18n="footer_desc">
+            KhetSetu भारत के छोटे और सीमांत किसानों को प्राइवेट वर्चुअल पूलिंग के ज़रिए सीधे बड़े कॉर्पोरेट खरीदारों से जोड़ता है — बिना किसी बिचौलिये के।
+          </p>
+        </div>
+        <div class="farmer-entry-link">
+          <h4 data-i18n="footer_col_1">किसान सेवाएं</h4>
+          <ul>
+            <li><a href="#farmer-portal" data-i18n="nav_farmer">फसल दर्ज करें</a></li>
+            <li><a href="#how-it-works" data-i18n="nav_how">कैसे काम करता है</a></li>
+            <li><a href="#farmer-portal" id="footerWaLink" data-i18n="cta_whatsapp">WhatsApp बॉट से जुड़ें</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer_col_2">खरीदार व पूलिंग</h4>
+          <ul>
+            <li><a href="#live-pools" data-i18n="nav_pools">लाइव पूल</a></li>
+            <li><a href="#buyer-dashboard" class="buyer-entry-link" data-i18n="nav_buyer">कंपनी खरीदार</a></li>
+            <li><a href="#buyer-dashboard" class="buyer-entry-link" data-i18n="orders_title">हाल के कॉर्पोरेट थोक ऑर्डर</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer_col_3">संपर्क एवं सहायता</h4>
+          <ul>
+            <li>📞 Kisan Helpline: +91 1800-532-4090</li>
+            <li>✉️ support@khetsetu.in</li>
+            <li><a href="#farmer-portal" data-i18n="footer_privacy">किसान डेटा गोपनीयता नीति</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer_copy">© 2026 KhetSetu Agritech. छोटे किसानों का डिजिटल सेतु।</span>
+        <span>Twilio WhatsApp Webhook Ready • FastAPI + SQLite/MySQL</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== Floating WhatsApp Action Button ==================== -->
+  <button id="waFab" class="wa-fab" type="button" aria-label="Open WhatsApp Bot">
+    <span style="font-size: 1.4rem;">💬</span>
+    <span class="wa-fab-label" data-i18n="wa_fab_text">WhatsApp से फसल जोड़ें</span>
+  </button>
+
+  <!-- ==================== WhatsApp Business Chatbot Modal ==================== -->
+  <div id="waModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <img src="/assets/khetsetu-emblem.png" alt="KhetSetu" class="modal-brand-avatar" />
+          <div>
+            <strong id="waModalTitle" data-i18n="wa_modal_title">KhetSetu प्राइवेट WhatsApp बॉट</strong>
+            <div style="font-size: 0.78rem; opacity: 0.9;" data-i18n="wa_modal_sub">Twilio API से जुड़ा लाइव डेमो • 100% गोपनीय</div>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="closeWaModal" aria-label="Close">✕</button>
+      </div>
+
+      <div id="waChatBody" class="wa-chat-body"></div>
+
+      <div class="wa-quick-replies">
+        <button type="button" class="chip-btn wa-sample-chip" data-msg="500 kg aloo">500 kg aloo</button>
+        <button type="button" class="chip-btn wa-sample-chip" data-msg="2 quintal gehu, Sehore, Mohan">2 quintal gehu, Sehore</button>
+        <button type="button" class="chip-btn wa-sample-chip" data-msg="300 kg pyaaz, Niphad, Suresh">300 kg pyaaz, Niphad</button>
+        <button type="button" class="chip-btn wa-sample-chip" data-msg="भाव">भाव / Rates</button>
+      </div>
+
+      <form id="waChatForm" class="wa-input-row">
+        <input id="waChatInput" class="form-control" type="text" data-i18n-placeholder="wa_input_ph" placeholder="लिखें जैसे: 500 kg aloo या 2 quintal gehu..." required />
+        <button type="submit" class="btn btn-whatsapp" style="min-height: 46px; padding: 0 20px;" data-i18n="wa_send_btn">भेजें</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== Corporate Bulk Order Modal ==================== -->
+  <div id="orderModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <img src="/assets/khetsetu-emblem.png" alt="KhetSetu" class="modal-brand-avatar" />
+          <strong id="orderModalTitle" data-i18n="order_modal_title">कॉर्पोरेट थोक ऑर्डर कन्फर्म करें</strong>
+        </div>
+        <button type="button" class="modal-close" id="closeOrderModal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-form-body">
+        <div id="orderLotSummary" style="padding: 12px; border-radius: 10px; background: var(--bg-surface-soft); margin-bottom: 12px; font-weight: 600;"></div>
+        <div id="buyerAutofillBadge" class="autofill-badge" style="display: none;" data-i18n="autofill_badge">
+          ✓ आपकी सेव प्रोफ़ाइल व लोकेशन से जानकारी अपने आप भर दी गई है
+        </div>
+        <form id="buyerOrderForm">
+          <input type="hidden" id="orderPoolId" />
+          <div class="form-group">
+            <label for="buyerCompany" data-i18n="lbl_company">कंपनी का नाम *</label>
+            <input id="buyerCompany" class="form-control" type="text" required placeholder="e.g. Reliance Retail / ITC Agri" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contactPerson" data-i18n="lbl_contact_person">संपर्क व्यक्ति का नाम *</label>
+              <input id="contactPerson" class="form-control" type="text" required placeholder="Ananya Sharma" />
+            </div>
+            <div class="form-group">
+              <label for="buyerPhone" data-i18n="lbl_buyer_phone">कंपनी फोन नंबर *</label>
+              <input id="buyerPhone" class="form-control" type="tel" required placeholder="+91 98111 45001" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="buyerEmail" data-i18n="lbl_buyer_email">कॉर्पोरेट ईमेल *</label>
+              <input id="buyerEmail" class="form-control" type="email" required placeholder="procurement@company.in" />
+            </div>
+            <div class="form-group">
+              <label for="orderQtyKg" data-i18n="lbl_order_kg">ऑर्डर मात्रा (kg) *</label>
+              <input id="orderQtyKg" class="form-control" type="number" min="50" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="deliveryCity" data-i18n="lbl_delivery_city">डिलीवरी शहर / वेयरहाउस *</label>
+            <input id="deliveryCity" class="form-control" type="text" required placeholder="Mumbai / Delhi NCR / Indore" />
+          </div>
+          <div class="form-group">
+            <label for="orderNotes" data-i18n="lbl_notes">पैकिंग या डिलीवरी निर्देश</label>
+            <input id="orderNotes" class="form-control" type="text" placeholder="50 kg jute sacks / cold-chain pickup" />
+          </div>
+          <div id="orderEscrowPreview" class="expected-mulya-box" style="margin-bottom: 14px; padding: 14px;"></div>
+          <button type="submit" class="btn btn-gold" style="width: 100%;">
+            <span>💳</span>
+            <span data-i18n="btn_confirm_order">50% भुगतान कर थोक ऑर्डर कन्फर्म करें</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Auth Modal (Login & Register with Map + 3-Letter Autocomplete) ==================== -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-panel auth-modal-panel">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <img src="/assets/khetsetu-emblem.png" alt="KhetSetu" class="modal-brand-avatar" />
+          <div>
+            <strong id="authModalTitle" data-i18n="auth_title">KhetSetu खाता — लॉगिन / रजिस्टर</strong>
+            <div style="font-size: 0.78rem; opacity: 0.9;" data-i18n="auth_sub">Gmail या मोबाइल नंबर से सुरक्षित प्रवेश</div>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="closeAuthModal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-form-body">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn active" id="tabLoginBtn" data-i18n="tab_login">लॉगिन करें</button>
+          <button type="button" class="auth-tab-btn" id="tabRegisterBtn" data-i18n="tab_register">नया रजिस्टर करें</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm">
+          <div class="agent-credential-notice" data-i18n="auth_agent_notice">
+            🧑‍🌾 KhetSetu एजेंट? कृपया KhetSetu द्वारा दिए गए लॉगिन क्रेडेंशियल दर्ज करें (एजेंट आईडी व पासवर्ड केवल KhetSetu टीम प्रदान करती है)।
+          </div>
+          <div class="form-group">
+            <label for="loginIdentifier" data-i18n="lbl_login_ident">KhetSetu एजेंट आईडी / Gmail या मोबाइल नंबर *</label>
+            <input id="loginIdentifier" class="form-control" type="text" required data-i18n-placeholder="ph_login_ident" placeholder="जैसे: rajesh.agent@khetsetu.in या ramlal.kisan@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword" data-i18n="lbl_password">पासवर्ड *</label>
+            <input id="loginPassword" class="form-control" type="password" required data-i18n-placeholder="ph_password" placeholder="कम से कम 4 अक्षर" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            <span>🔓</span>
+            <span data-i18n="btn_login_submit">लॉगिन करें</span>
+            <span class="btn-arrow">→</span>
+          </button>
+
+          <div class="demo-login-box">
+            <span style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);" data-i18n="demo_accounts_lbl">झटपट डेमो लॉगिन (1 क्लिक):</span>
+            <div class="demo-login-grid">
+              <button type="button" id="demoFarmerLoginBtn" class="chip-btn" data-i18n="demo_farmer_btn">🌾 किसान डेमो (रामलाल जी)</button>
+              <button type="button" id="demoBuyerLoginBtn" class="chip-btn" data-i18n="demo_buyer_btn">🏢 खरीदार डेमो (FreshCart)</button>
+              <button type="button" id="demoAgentLoginBtn" class="chip-btn" data-i18n="demo_agent_btn">🧑‍🌾 एजेंट डेमो (राजेश वर्मा)</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Register Form with Role + Map Picker + 3-Letter Typeahead + Manual Inputs -->
+        <form id="registerForm" style="display: none;">
+          <div class="agent-credential-notice" style="margin-bottom: 12px;" data-i18n="auth_reg_agent_note">
+            नोट: KhetSetu क्षेत्र एजेंट यहाँ से नया रजिस्टर नहीं कर सकते — एजेंट लॉगिन क्रेडेंशियल KhetSetu द्वारा सीधे दिए जाते हैं।
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl_role_select">आप कौन हैं? *</label>
+            <div class="role-toggle-grid">
+              <button type="button" class="chip-btn active" data-reg-role="farmer" data-i18n="role_farmer">🌾 किसान (फसल बेचने के लिए)</button>
+              <button type="button" class="chip-btn" data-reg-role="buyer" data-i18n="role_buyer">🏢 कंपनी खरीदार (थोक खरीदने के लिए)</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regFullName" data-i18n="lbl_reg_name">पूरा नाम *</label>
+              <input id="regFullName" class="form-control" type="text" required placeholder="रमेश यादव / Priya Nair" />
+            </div>
+            <div class="form-group" id="regCompanyGroup" style="display: none;">
+              <label for="regCompanyName" data-i18n="lbl_reg_company">कंपनी का नाम *</label>
+              <input id="regCompanyName" class="form-control" type="text" placeholder="AgriMart Foods Pvt Ltd" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regEmail" data-i18n="lbl_reg_email">Gmail / ईमेल</label>
+              <input id="regEmail" class="form-control" type="email" placeholder="name@gmail.com" />
+            </div>
+            <div class="form-group">
+              <label for="regPhone" data-i18n="lbl_reg_phone">मोबाइल नंबर</label>
+              <input id="regPhone" class="form-control" type="tel" placeholder="9839044120" />
+            </div>
+          </div>
+
+          <!-- Registration OTP Verification Box -->
+          <div id="regOtpBox" class="otp-verify-box">
+            <div class="otp-box-header">
+              <strong style="font-size: 0.9rem;" data-i18n="otp_box_title">मोबाइल / Gmail OTP सत्यापन *</strong>
+              <button type="button" id="sendRegOtpBtn" class="chip-btn active" style="min-height: 36px; padding: 6px 14px;" data-i18n="btn_send_otp">
+                OTP भेजें
+              </button>
+            </div>
+            <div id="regOtpDemoBanner" class="otp-demo-banner" style="display: none;"></div>
+            <div id="regOtpVerifyRow" class="otp-verify-row" style="display: none;">
+              <input id="regOtpInput" class="form-control" type="text" maxlength="6" inputmode="numeric" pattern="\d{6}" data-i18n-placeholder="ph_otp_input" placeholder="6 अंकों का OTP लिखें" />
+              <button type="button" id="verifyRegOtpBtn" class="btn btn-primary" style="min-height: 44px; padding: 8px 18px;" data-i18n="btn_verify_otp">
+                सत्यापित करें
+              </button>
+            </div>
+            <div id="regOtpVerifiedBadge" class="autofill-badge" style="display: none; margin-top: 8px; margin-bottom: 0;" data-i18n="otp_verified_msg">
+              ✅ OTP सफलतापूर्वक सत्यापित हो गया!
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword" data-i18n="lbl_password">पासवर्ड *</label>
+            <input id="regPassword" class="form-control" type="password" minlength="4" required data-i18n-placeholder="ph_password" placeholder="कम से कम 4 अक्षर" />
+          </div>
+
+          <!-- 3-Letter Location Typeahead + GPS + Interactive Map -->
+          <div class="location-picker-box">
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px;">
+              <label for="regLocationSearch" style="font-weight: 700; font-size: 0.9rem;" data-i18n="lbl_loc_search">लोकेशन खोजें (3 अक्षर लिखें जैसे 'ram', 'seh', 'ind') *</label>
+              <button type="button" id="useGpsBtn" class="chip-btn" style="min-height: 34px; font-size: 0.8rem;" data-i18n="btn_gps_loc">📍 मेरी वर्तमान लोकेशन (GPS)</button>
+            </div>
+            <div class="autocomplete-wrap" style="margin-bottom: 10px;">
+              <input id="regLocationSearch" class="form-control" type="text" autocomplete="off" data-i18n-placeholder="ph_loc_search" placeholder="कम से कम 3 अक्षर लिखें — गाँव/शहर अपने आप आएगा..." />
+              <div id="regLocationDropdown" class="autocomplete-dropdown"></div>
+            </div>
+
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px;" data-i18n="map_hint">
+              नक्शे (Map) पर कहीं भी क्लिक करें या ऊपर 3 अक्षर लिखकर अपनी लोकेशन चुनें — नीचे गाँव, ज़िला व राज्य अपने आप भर जाएंगे (आप हाथ से भी बदल सकते हैं):
+            </p>
+            <div id="regMap" class="reg-map-container"></div>
+            <div id="regCoordsBadge" style="font-size: 0.76rem; color: var(--brand-emerald); font-weight: 700; margin-top: 6px;"></div>
+
+            <div class="form-row" style="margin-top: 10px; margin-bottom: 0;">
+              <div class="form-group" style="margin-bottom: 8px;">
+                <label for="regVillage" data-i18n="lbl_reg_village">गाँव / शहर *</label>
+                <input id="regVillage" class="form-control" type="text" required placeholder="Sehore / Rampur" />
+              </div>
+              <div class="form-group" style="margin-bottom: 8px;">
+                <label for="regDistrict" data-i18n="lbl_reg_district">ज़िला *</label>
+                <input id="regDistrict" class="form-control" type="text" required placeholder="Sehore / Barabanki" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="regState" data-i18n="lbl_reg_state">राज्य *</label>
+              <input id="regState" class="form-control" type="text" required placeholder="Madhya Pradesh / Uttar Pradesh" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 14px;">
+            <span>✅</span>
+            <span data-i18n="btn_register_submit">खाता बनाएं व डैशबोर्ड खोलें</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Crop Market Insights Modal ==================== -->
+  <div id="cropInsightsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="insightsModalTitle">
+    <div class="modal-panel insights-modal-panel">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <img src="/assets/khetsetu-emblem.png" alt="KhetSetu" class="modal-brand-avatar" />
+          <div>
+            <strong id="insightsModalTitle">फसल बाज़ार विश्लेषण</strong>
+            <div style="font-size: 0.78rem; opacity: 0.9;" data-i18n="insights_modal_sub">लाइव मंडी तुलना • गुणवत्ता अनुसार भाव • भविष्य की मांग</div>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="closeInsightsModal" aria-label="Close">✕</button>
+      </div>
+      <div id="cropInsightsBody" class="modal-form-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
